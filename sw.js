@@ -1,4 +1,4 @@
-const V='spisea-516a413742',F=['./','spisea-1da2fdc9.bin','moteur-26504c5e.bin','manifest.webmanifest','icone-180.png','icone-192.png'];
+const V='spisea-81eb018f10',F=['./','spisea-4c6a2660.bin','moteur-26504c5e.bin','manifest.webmanifest','icone-180.png','icone-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&(n.startsWith('spisea-')||n==='moteur')).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
